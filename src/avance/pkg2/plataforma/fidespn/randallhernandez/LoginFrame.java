@@ -1,6 +1,7 @@
 package avance.pkg2.plataforma.fidespn.randallhernandez;
 
 import javax.swing.*;
+import java.sql.*;
 
 public class LoginFrame extends JFrame {
     private JTextField txtCorreo = new JTextField(20);
@@ -26,17 +27,36 @@ public class LoginFrame extends JFrame {
         add(panel);
 
         btnLogin.addActionListener(e -> {
-            String correo = txtCorreo.getText();
-            String pass = new String(txtPassword.getPassword());
-            String rol = (String) comboRol.getSelectedItem();
+            String correo = txtCorreo.getText().trim();
+            String pass = new String(txtPassword.getPassword()).trim();
+            String rolSeleccionado = (String) comboRol.getSelectedItem();
 
-            if(!correo.isEmpty() && !pass.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Login exitoso como " + rol);
-                abrirPanel(rol);
+            String rolBD = validarLogin(correo, pass, rolSeleccionado);
+            if(rolBD != null) {
+                JOptionPane.showMessageDialog(this, "Login exitoso como " + rolBD);
+                abrirPanel(rolBD);
             } else {
-                JOptionPane.showMessageDialog(this, "Debe ingresar correo y contraseña");
+                JOptionPane.showMessageDialog(this, "Credenciales incorrectas");
             }
         });
+    }
+
+    // Ahora devuelve el rol encontrado en BD, o null si no coincide
+    private String validarLogin(String correo, String pass, String rol) {
+        String sql = "SELECT rol FROM usuarios WHERE correo=? AND password=? AND rol=?";
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, correo);
+            stmt.setString(2, pass);
+            stmt.setString(3, rol);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("rol"); // devuelve el rol exacto de BD
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     private void abrirPanel(String rol) {

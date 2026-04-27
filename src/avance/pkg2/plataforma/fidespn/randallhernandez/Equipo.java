@@ -23,7 +23,12 @@ public class Equipo {
         }
     }
 
-    public String getNombre() {
-        return nombre;
-    }
+    // Getters y setters
+    public int getIdEquipo() { return idEquipo; }
+    public void setIdEquipo(int idEquipo) { this.idEquipo = idEquipo; }
+
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public ArrayList<Jugador> getJugadores() { return jugadores; }
 }

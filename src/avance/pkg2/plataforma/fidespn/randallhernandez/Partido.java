@@ -30,12 +30,28 @@ public class Partido {
         }
     }
 
-    public Chat getChat() {
-        return chat;
-    }
+    public Chat getChat() { return chat; }
 
     @Override
     public String toString() {
         return equipoLocal.getNombre() + " vs " + equipoVisitante.getNombre() + " (" + fecha + ")";
     }
+
+    // Getters y setters
+    public int getIdPartido() { return idPartido; }
+    public void setIdPartido(int idPartido) { this.idPartido = idPartido; }
+
+    public Date getFecha() { return fecha; }
+    public void setFecha(Date fecha) { this.fecha = fecha; }
+
+    public Equipo getEquipoLocal() { return equipoLocal; }
+    public void setEquipoLocal(Equipo equipoLocal) { this.equipoLocal = equipoLocal; }
+
+    public Equipo getEquipoVisitante() { return equipoVisitante; }
+    public void setEquipoVisitante(Equipo equipoVisitante) { this.equipoVisitante = equipoVisitante; }
+
+    public Corresponsal getCorresponsal() { return corresponsal; }
+    public void setCorresponsal(Corresponsal corresponsal) { this.corresponsal = corresponsal; }
+
+    public ArrayList<Evento> getEventos() { return eventos; }
 }
